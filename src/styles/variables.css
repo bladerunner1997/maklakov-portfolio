@@ -3,14 +3,17 @@ h1 {
   font-weight: 400;
   overflow: hidden;
 
-  padding-left: 1vw;
-  padding-right: 1vw;
+  padding: 0;
+  margin-right: 0;
+  white-space: nowrap;
+  font-kerning: none;
+  text-transform: uppercase;
 
   line-height: 82%;
 }
 
 .home_title {
-  font-size: 17.5vw;
+  font-size: 17.5vw; /* точный размер считает fitTitle.js */
 }
 
 .about_title {
