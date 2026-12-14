@@ -1,4 +1,6 @@
 h1 {
+  font-family: 'Neutral Face', 'Inter', sans-serif;
+  font-weight: 400;
   overflow: hidden;
 
   padding-left: 1vw;
@@ -8,7 +10,7 @@ h1 {
 }
 
 .home_title {
-  font-size: 26vw;
+  font-size: 17.5vw;
 }
 
 .about_title {

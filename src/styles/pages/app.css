@@ -148,3 +148,9 @@ h1 {
     z-index: 20;
   }
 }
+
+.meta_text {
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: default;
+}
