@@ -30,3 +30,10 @@ h1 {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+
+.title_word {
+  display: inline-block;
+}
+.title_word:not(:last-child) {
+  margin-right: 0.26em;
+}

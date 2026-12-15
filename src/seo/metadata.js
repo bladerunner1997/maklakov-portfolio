@@ -1,13 +1,11 @@
 const metaConfig = {
   home: {
-    title: "Артем Маклаков — продуктовый и веб дизайнер",
-    description: "Артем Маклаков — продуктовый и веб дизайнер. Минимализм, Figma, 2026.",
-
+    title: "HONGQI HS3 — технические характеристики",
+    description: "HONGQI HS3 (2026): 4665×1900×1668 мм, колесная база 2770 мм, 156 л. с.",
   },
   about: {
-  title: "Building Asynchronous Page Transitions in Vanilla JavaScript",
-    description: "In this tutorial, we'll build a lightweight async page transition system from scratch using vanilla JavaScript, GSAP, and Vite",
-
+    title: "HONGQI HS5 — технические характеристики",
+    description: "HONGQI HS5 (2026): 4785×1905×1700 мм, колесная база 2870 мм, 245 л. с.",
   },
  
 };

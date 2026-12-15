@@ -19,10 +19,10 @@ class Header extends HTMLElement {
     this.innerHTML = /*html*/ `
       <nav class="nav">
       <div class="overflow"> 
-        <link-c href="/">Обо мне</link-c>
+        <link-c href="/">HONGQI HS3</link-c>
          </div>
          <div class="overflow">
-        <link-c href="/alternative-page">Чем могу быть полезен</link-c>
+        <link-c href="/hs5">HONGQI HS5</link-c>
         </div>
       </nav>
     `;

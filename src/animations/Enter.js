@@ -1,4 +1,4 @@
-import { fitTitle } from "../helpers/fitTitle";
+import { fitTitle, prepareTitle } from "../helpers/fitTitle";
 import { wrap_chars, wrap_lines } from "../helpers/wrap";
 import { customEases, gsap, SplitText } from "../lib";
 
@@ -22,10 +22,11 @@ const ENTER = (nextContainer, delay = 0) => {
 
   if (!t) return null;
 
+  prepareTitle(t);
   fitTitle(t);
   gsap.set(t, { opacity: 1 });
 
-  const s = new SplitText(t, { type: "chars",  aria: false  });
+  const s = new SplitText(t, { type: "chars", aria: false });
   const p = new SplitText(ps, { type: "lines",  aria: false  });
   const ptwo = new SplitText(ps2, { type: "lines" ,  aria: false });
   wrap_chars(s);

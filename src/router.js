@@ -1,3 +1,4 @@
+import { updateMetaTags } from "./seo/metadata.js";
 import { executeTransition } from "./transitions/pageTransition.js";
 
 const routes = {
@@ -5,7 +6,7 @@ const routes = {
     namespace: "home",
     loader: () => import("./pages/home/home.js"),
   },
-  "/alternative-page": {
+  "/hs5": {
     namespace: "about",
     loader: () => import("./pages/about/about.js"),
   },
@@ -56,6 +57,7 @@ class Router {
 
     this.currentPage = pageModule;
     this.currentNamespace = route.namespace;
+    updateMetaTags(route.namespace);
   }
 
   async navigate(path) {
@@ -89,6 +91,7 @@ class Router {
 
       this.currentPage = pageModule;
       this.currentNamespace = route.namespace;
+      updateMetaTags(route.namespace);
     } finally {
       this.isTransitioning = false;
     }

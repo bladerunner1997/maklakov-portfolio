@@ -6,9 +6,12 @@ export function fitTitle(h1) {
   fitNow(h1);
   // после загрузки шрифта пересчитываем (на canvas и в DOM нужен именно он)
   const cs = getComputedStyle(h1);
-  document.fonts
-    ?.load(`${cs.fontWeight} 200px ${cs.fontFamily}`, h1.textContent)
-    .then(() => fitNow(h1));
+  const text = h1.textContent;
+  // allSettled: если файла Neutral Face нет, загрузка упадёт, но Inter всё равно подхватится
+  const loads = cs.fontFamily
+    .split(",")
+    .map((f) => document.fonts?.load(`${cs.fontWeight} 200px ${f.trim()}`, text));
+  Promise.allSettled(loads).then(() => fitNow(h1));
 }
 
 function fitNow(h1) {
@@ -35,9 +38,7 @@ function fitNow(h1) {
   let size = parseFloat(cs.fontSize) || 100;
   for (let i = 0; i < 3; i++) {
     h1.style.fontSize = `${size}px`;
-    const range = document.createRange();
-    range.selectNodeContents(h1);
-    const adv = range.getBoundingClientRect().width;
+    const adv = h1.offsetWidth; // макет без учёта transform анимации
     const ink = adv - (lb + rb) * size;
     size *= available / ink;
   }
@@ -51,3 +52,14 @@ export function fitAllTitles() {
 
 window.addEventListener("resize", fitAllTitles);
 document.fonts?.ready.then(fitAllTitles);
+
+// Оборачивает слова, чтобы пробел между ними переживал SplitText по буквам.
+export function prepareTitle(h1) {
+  if (!h1 || h1.dataset.words) return;
+  h1.dataset.words = "1";
+  const text = h1.textContent.trim();
+  h1.innerHTML = text
+    .split(/\s+/)
+    .map((w) => `<span class="title_word">${w}</span>`)
+    .join("");
+}
